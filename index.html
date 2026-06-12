@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Year Among the Stars ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- 3D universe -->
+  <canvas id="space"></canvas>
+
+  <!-- vignette + grain for cinematic feel -->
+  <div class="vignette"></div>
+
+  <!-- music toggle (optional: assets/music.mp3) -->
+  <button class="music-toggle off" id="musicToggle" title="Play music">♫</button>
+  <audio id="bgMusic" loop src="assets/music.mp3"></audio>
+
+  <!-- ░░ LOADING ░░ -->
+  <div class="overlay active" id="ov-loading">
+    <div class="loader-orbit"><span></span></div>
+    <p class="loading-text">initializing our universe…</p>
+  </div>
+
+  <!-- ░░ PHASE 0a — INTRO ░░ -->
+  <div class="overlay" id="ov-intro">
+    <p class="mission-tag">MISSION&nbsp;·&nbsp;ONE&nbsp;YEAR&nbsp;OF&nbsp;US</p>
+    <h1 class="serif title-main">I hid something<br/><em>in this sky for you</em></h1>
+    <p class="sub">Before my heart can open, you need a key.<br/>I broke it into <span class="gold">3 star-shards</span> and scattered them in the dark…</p>
+    <p class="hint">move your finger / mouse like a flashlight ✦ and find them all</p>
+    <button class="btn" id="startHuntBtn">begin the search ✦</button>
+  </div>
+
+  <!-- ░░ PHASE 0b — FLASHLIGHT HUNT ░░ -->
+  <div class="overlay transparent" id="ov-hunt">
+    <div class="hunt-dark" id="huntDark"></div>
+    <div class="hunt-field" id="huntField"></div>
+    <div class="hunt-hud">
+      <span class="hunt-count" id="huntCount">✦ 0 / 3</span>
+      <span class="hunt-tip">search the darkness…</span>
+    </div>
+    <p class="shard-toast serif" id="shardToast"></p>
+    <div class="key-forge" id="keyForge">
+      <div class="forge-key">🗝️</div>
+      <h2 class="serif forge-line">You found the key to my heart</h2>
+      <p class="sub">you always had it — now use it</p>
+      <button class="btn" id="forgeNextBtn">unlock it →</button>
+    </div>
+  </div>
+
+  <!-- ░░ PHASE 1 — LAUNCH CODE ░░ -->
+  <div class="overlay" id="ov-lock">
+    <p class="mission-tag">THE&nbsp;KEY&nbsp;IS&nbsp;YOURS</p>
+    <h1 class="serif title-main">Now unlock<br/><em>my heart</em></h1>
+    <p class="sub">The key fits… it just needs our secret code 🗝️</p>
+    <p class="hint">secret code&nbsp;=&nbsp;<em>your</em> day&nbsp;+&nbsp;<em>my</em> day&nbsp;&nbsp;(DD&thinsp;DD)</p>
+
+    <div class="code-slots" id="codeSlots"></div>
+    <p class="lock-msg" id="lockMsg">&nbsp;</p>
+
+    <div class="keypad" id="keypad">
+      <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+      <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+      <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+      <button class="dim" data-key="clear">CLR</button><button data-key="0">0</button><button class="dim" data-key="back">⌫</button>
+    </div>
+  </div>
+
+  <!-- ░░ COUNTDOWN ░░ -->
+  <div class="overlay transparent" id="ov-countdown">
+    <p class="granted" id="grantedText">ACCESS GRANTED — welcome aboard, my love</p>
+    <div class="countdown" id="countdownNum">3</div>
+  </div>
+
+  <!-- ░░ WARP ░░ -->
+  <div class="overlay transparent" id="ov-warp">
+    <p class="warp-text serif">hold my hand…</p>
+  </div>
+
+  <!-- ░░ PHASE 3 — MEMORY PLANETS ░░ -->
+  <div class="overlay transparent bottom" id="ov-memory">
+    <div class="memory-card" id="memoryCard">
+      <p class="memory-index" id="memoryIndex">CHAPTER 01</p>
+      <h2 class="serif memory-title" id="memoryTitle"></h2>
+      <p class="memory-text" id="memoryText"></p>
+      <button class="btn" id="memoryNextBtn">continue the journey&nbsp;→</button>
+    </div>
+  </div>
+
+  <!-- ░░ PHASE 4 — HEART NEBULA ░░ -->
+  <div class="overlay transparent" id="ov-heart">
+    <div class="heart-stage">
+      <div class="photo-ring" id="photoRing">
+        <img src="assets/her-photo.jpg" alt="you"
+             onerror="this.parentElement.classList.add('no-photo')" />
+        <div class="photo-fallback">🫶</div>
+      </div>
+      <h2 class="serif heart-line" id="heartLine">After travelling the whole universe…</h2>
+      <p class="sub" id="heartSub">every star map still leads me back to you.</p>
+      <button class="btn" id="heartNextBtn">one last question&nbsp;→</button>
+    </div>
+  </div>
+
+  <!-- ░░ PHASE 5 — THE QUESTION ░░ -->
+  <div class="overlay transparent" id="ov-proposal">
+    <img class="sticker big-sticker" id="propSticker"
+         src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f97a/512.gif" alt="🥺" />
+    <h1 class="serif proposal-q">Do you love me?</h1>
+    <p class="sub">be honest… my whole universe depends on it 🥺</p>
+    <div class="answers" id="answers">
+      <button class="btn yes" id="yesBtn">YES, so much 💖</button>
+      <button class="btn ghost" id="noBtn">no</button>
+    </div>
+    <p class="no-tease" id="noTease">&nbsp;</p>
+  </div>
+
+  <!-- ░░ PHASE 6 — SHE SAID YES ░░ -->
+  <div class="overlay transparent" id="ov-yes">
+    <h1 class="serif mega">She <span class="gold">loves</span> me!</h1>
+    <div class="sticker-row">
+      <img class="sticker" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f60d/512.gif" alt="😍" />
+      <img class="sticker" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f970/512.gif" alt="🥰" />
+      <img class="sticker" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f618/512.gif" alt="😘" />
+    </div>
+    <p class="sub big" id="foreverText">Year one of forever, complete.</p>
+    <p class="signed serif" id="signedText"></p>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
